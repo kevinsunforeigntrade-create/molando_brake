@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brake Disc Sizes</title>
+<style>
+  /* 全局基础 */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    background: #f4f7fa;
+    color: #333;
+  }
+
+  /* 三栏布局 */
+  .column {
+    flex: 1;
+    border-right: 1px solid #e0e4e8;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .column:last-child {
+    border-right: none;
+  }
+
+  /* 标题 */
+  h2 {
+    text-align: center;
+    margin: 0 0 20px;
+    font-weight: 700;
+    color: #005f99;
+    user-select: none;
+  }
+
+  /* 选项项 */
+  .item {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+    cursor: pointer;
+    font-size: 15px;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      color 0.3s ease;
+    user-select: none;
+  }
+  .item:hover {
+    background-color: #e6f0ff;
+    box-shadow: 0 2px 8px rgb(0 95 153 / 0.3);
+  }
+  .active {
+    background-color: #007acc;
+    color: white;
+    box-shadow: 0 2px 10px rgb(0 122 204 / 0.7);
+  }
+
+  /* 规格展示 */
+  .spec {
+    background: #e9f2ff;
+    border-left: 5px solid #007acc;
+    padding: 16px 20px;
+    margin: 10px auto;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 17px;
+    color: #00497a;
+    box-shadow: 0 2px 6px rgb(0 76 122 / 0.2);
+    max-width: 400px;
+    text-align: center;
+    user-select: text;
+  }
+
+  /* 响应式：手机上竖排 */
+  @media (max-width: 720px) {
+    body {
+      flex-direction: column;
+    }
+    .column {
+      height: 33vh;
+      border-right: none;
+      border-bottom: 1px solid #e0e4e8;
+    }
+    .column:last-child {
+      border-bottom: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="column" id="brandCol">
+  <h2>Brand</h2>
+</div>
+<div class="column" id="modelCol">
+  <h2>Model</h2>
+</div>
+<div class="column" id="specCol">
+  <h2>Disc Size</h2>
+</div>
+
+<script>
+const data = {
+  "Mercedes-Benz AMG": [
+    { model: "AMG GT R / GT Black Series", front: "402 mm × 38 mm", rear: "360 mm × 34 mm" },
+    { model: "AMG C63 S (W205)", front: "390 mm × 36 mm", rear: "360 mm × 30 mm" },
+    { model: "AMG E63 S (W213)", front: "400 mm × 40 mm", rear: "360 mm × 36 mm" },
+    { model: "S-Class Maybach (W223)", front: "420 mm × 40 mm", rear: "380 mm × 36 mm" },
+    { model: "AMG G63 (W463)", front: "402 mm × 38 mm", rear: "360 mm × 34 mm" },
+    { model: "AMG One", front: "398 mm × 38 mm", rear: "380 mm × 34 mm" }
+  ],
+  "Ferrari": [
+    { model: "488 GTB / Spider", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "812 Superfast / GTS", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "F8 Tributo", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "SF90 Stradale", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "LaFerrari", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "296 GTB", front: "398 mm × 38 mm", rear: "360 mm × 32 mm" }
+  ],
+  "Lamborghini": [
+    { model: "Huracán", front: "365 mm × 34 mm", rear: "356 mm × 32 mm" },
+    { model: "Aventador", front: "400 mm × 38 mm", rear: "356 mm × 32 mm" },
+    { model: "Urus", front: "420 mm × 40 mm", rear: "370 mm × 36 mm" },
+    { model: "Gallardo LP 570-4", front: "380 mm × 34 mm", rear: "356 mm × 32 mm" }
+  ],
+  "McLaren": [
+    { model: "720S", front: "398 mm × 38 mm", rear: "380 mm × 34 mm" },
+    { model: "570S", front: "390 mm × 36 mm", rear: "380 mm × 34 mm" },
+    { model: "P1", front: "398 mm × 38 mm", rear: "380 mm × 34 mm" },
+    { model: "Senna", front: "398 mm × 38 mm", rear: "380 mm × 34 mm" },
+    { model: "Artura", front: "398 mm × 38 mm", rear: "380 mm × 34 mm" }
+  ],
+  "Maserati": [
+    { model: "GranTurismo MC", front: "380 mm × 34 mm", rear: "360 mm × 32 mm" },
+    { model: "Quattroporte GTS", front: "380 mm × 34 mm", rear: "360 mm × 32 mm" },
+    { model: "Levante Trofeo", front: "400 mm × 38 mm", rear: "370 mm × 36 mm" }
+  ],
+  "Bugatti": [
+    { model: "Veyron", front: "420 mm × 38 mm", rear: "400 mm × 36 mm" },
+    { model: "Chiron", front: "420 mm × 38 mm", rear: "400 mm × 36 mm" },
+    { model: "Divo", front: "420 mm × 38 mm", rear: "400 mm × 36 mm" },
+    { model: "Centodieci", front: "420 mm × 38 mm", rear: "400 mm × 36 mm" }
+  ],
+  "Koenigsegg": [
+    { model: "Agera RS", front: "405 mm × 38 mm", rear: "380 mm × 32 mm" },
+    { model: "Regera", front: "405 mm × 38 mm", rear: "380 mm × 32 mm" },
+    { model: "Jesko", front: "410 mm × 40 mm", rear: "380 mm × 34 mm" }
+  ],
+  "Aston Martin": [
+    { model: "DB11 AMR", front: "410 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "Vantage", front: "410 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "DBS Superleggera", front: "410 mm × 38 mm", rear: "360 mm × 32 mm" },
+    { model: "Valkyrie", front: "410 mm × 38 mm", rear: "380 mm × 34 mm" }
+  ],
+  "Porsche": [
+    { model: "911 Carrera S / 4S (992)", front: "410 mm × 36 mm", rear: "390 mm × 32 mm" },
+    { model: "911 Turbo / Turbo S (991)", front: "410 mm × 36 mm", rear: "390 mm × 32 mm" },
+    { model: "911 Turbo S (992)", front: "420 mm × 40 mm", rear: "390 mm × 32 mm" },
+    { model: "911 GT3 RS (991, PCCB)", front: "410 mm × 36 mm", rear: "390 mm × 32 mm" }
+  ]
+};
+
+const brandCol = document.getElementById("brandCol");
+const modelCol = document.getElementById("modelCol");
+const specCol = document.getElementById("specCol");
+
+Object.keys(data).forEach(brand => {
+  const div = document.createElement("div");
+  div.className = "item";
+  div.textContent = brand;
+  div.onclick = () => {
+    // 取消所有品牌高亮
+    document.querySelectorAll("#brandCol .item").forEach(el => el.classList.remove("active"));
+    div.classList.add("active");
+
+    // 清空车型和规格列
+    modelCol.innerHTML = "<h2>Model</h2>";
+    specCol.innerHTML = "<h2>Disc Size</h2>";
+
+    // 添加对应车型
+    data[brand].forEach(car => {
+      const mDiv = document.createElement("div");
+      mDiv.className = "item";
+      mDiv.textContent = car.model;
+      mDiv.onclick = () => {
+        // 取消所有车型高亮
+        document.querySelectorAll("#modelCol .item").forEach(el => el.classList.remove("active"));
+        mDiv.classList.add("active");
+
+        // 显示规格
+        specCol.innerHTML = `
+          <h2>Disc Size</h2>
+          <div class="spec">Front Disc: ${car.front}</div>
+          <div class="spec">Rear Disc: ${car.rear}</div>
+        `;
+      };
+      modelCol.appendChild(mDiv);
+    });
+  };
+  brandCol.appendChild(div);
+});
+</script>
+
+</body>
+</html>
